@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IPA Transcriber & Linguistic Analyzer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Outfit:wght@600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <!-- API Key settings button -->
+    <header class="header">
+        <div class="logo">Phonetics<span>Algorithm</span></div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <h1>IPA <span>Transcriber</span></h1>
+            <p>Powered by a local Phonetic Rule Engine (No API needed)</p>
+            
+            <form id="transcribe-form" class="input-group">
+                <input type="text" id="word-input" placeholder="Enter an English word or phrase..." required autocomplete="off" />
+                <button type="submit" id="submit-btn">
+                    <span>Analyze</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </button>
+            </form>
+            <div id="error-message" class="error-text hidden"></div>
+        </section>
+
+        <section id="results" class="results-grid">
+            <!-- Agent 1 Card -->
+            <div class="glass-card result-card wait" id="card-agent-1">
+                <div class="card-header">
+                    <div class="agent-badge">Transcription</div>
+                    <h3>IPA Output</h3>
+                </div>
+                <div class="card-body">
+                    <div class="loader" id="loader-1"></div>
+                    <div class="result-content" id="result-1"></div>
+                </div>
+            </div>
+
+            <!-- Agent 2 Card -->
+            <div class="glass-card result-card wait" id="card-agent-2">
+                <div class="card-header">
+                    <div class="agent-badge">Syllables & Stress</div>
+                    <h3>Analysis</h3>
+                </div>
+                <div class="card-body">
+                    <div class="loader" id="loader-2"></div>
+                    <div class="result-content" id="result-2" style="white-space: pre-wrap;"></div>
+                </div>
+            </div>
+
+            <!-- Agent 3 Card -->
+            <div class="glass-card result-card wait" id="card-agent-3">
+                <div class="card-header">
+                    <div class="agent-badge">Linguistics</div>
+                    <h3>Description</h3>
+                </div>
+                <div class="card-body">
+                    <div class="loader" id="loader-3"></div>
+                    <div class="result-content" id="result-3"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="main.js"></script>
+</body>
+</html>
